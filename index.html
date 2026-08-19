@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Real-Time Weather Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="app">
+
+        <!-- Header -->
+        <header class="header">
+            <h1>🌤️ Weather Dashboard</h1>
+            <p>Real-Time Weather using REST API</p>
+        </header>
+
+
+        <!-- Search -->
+        <section class="search-section">
+
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    id="cityInput"
+                    placeholder="Enter city name..."
+                    autocomplete="off"
+                >
+
+                <button id="searchBtn">
+                    🔍 Search
+                </button>
+
+            </div>
+
+            <p class="hint">
+                Try: Hyderabad, Mumbai, Delhi, Chennai, London
+            </p>
+
+        </section>
+
+
+        <!-- Loading -->
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Fetching live weather data...</p>
+        </div>
+
+
+        <!-- Error -->
+        <div id="errorBox" class="error hidden">
+            <span>⚠️</span>
+            <p id="errorMessage"></p>
+        </div>
+
+
+        <!-- Weather Dashboard -->
+        <section id="weatherDashboard" class="dashboard hidden">
+
+            <!-- Location -->
+            <div class="location-card">
+
+                <div>
+                    <p class="small-title">CURRENT WEATHER</p>
+
+                    <h2 id="cityName">--</h2>
+
+                    <p id="countryName">--</p>
+                </div>
+
+                <div
+                    class="weather-icon"
+                    id="weatherIcon"
+                >
+                    🌤️
+                </div>
+
+            </div>
+
+
+            <!-- Main Weather -->
+            <div class="main-weather">
+
+                <div class="temperature">
+
+                    <span id="temperature">--</span>
+
+                    <span class="degree">
+                        °C
+                    </span>
+
+                </div>
+
+                <p
+                    id="weatherDescription"
+                    class="weather-description"
+                >
+                    --
+                </p>
+
+                <p class="updated">
+                    Updated:
+                    <span id="updatedTime">--</span>
+                </p>
+
+            </div>
+
+
+            <!-- Weather Cards -->
+            <div class="weather-grid">
+
+                <!-- Temperature -->
+                <div class="weather-card">
+
+                    <div class="card-icon">
+                        🌡️
+                    </div>
+
+                    <div>
+                        <p class="card-title">
+                            Temperature
+                        </p>
+
+                        <h3>
+                            <span id="temperatureCard">
+                                --
+                            </span>
+                            °C
+                        </h3>
+                    </div>
+
+                </div>
+
+
+                <!-- Feels Like -->
+                <div class="weather-card">
+
+                    <div class="card-icon">
+                        🤗
+                    </div>
+
+                    <div>
+                        <p class="card-title">
+                            Feels Like
+                        </p>
+
+                        <h3>
+                            <span id="feelsLike">
+                                --
+                            </span>
+                            °C
+                        </h3>
+                    </div>
+
+                </div>
+
+
+                <!-- Humidity -->
+                <div class="weather-card">
+
+                    <div class="card-icon">
+                        💧
+                    </div>
+
+                    <div>
+                        <p class="card-title">
+                            Humidity
+                        </p>
+
+                        <h3>
+                            <span id="humidity">
+                                --
+                            </span>
+                            %
+                        </h3>
+                    </div>
+
+                </div>
+
+
+                <!-- Wind Speed -->
+                <div class="weather-card">
+
+                    <div class="card-icon">
+                        💨
+                    </div>
+
+                    <div>
+                        <p class="card-title">
+                            Wind Speed
+                        </p>
+
+                        <h3>
+                            <span id="windSpeed">
+                                --
+                            </span>
+                            km/h
+                        </h3>
+                    </div>
+
+                </div>
+
+            </div>
+
+<!-- 5 Day Forecast -->
+<div class="forecast-section">
+
+    <h3>📅 5-Day Forecast</h3>
+
+    <div id="forecastGrid" class="forecast-grid">
+
+        <!-- Forecast cards will appear here -->
+
+    </div>
+
+</div>
+            <!-- REST API Information -->
+            <div class="api-info">
+
+                <h3>
+                    📡 REST API Information
+                </h3>
+
+                <div class="api-grid">
+
+                    <div>
+                        <span>Latitude</span>
+                        <strong id="latitude">
+                            --
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Longitude</span>
+                        <strong id="longitude">
+                            --
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Weather Code</span>
+                        <strong id="weatherCode">
+                            --
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Timezone</span>
+                        <strong id="timezone">
+                            --
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Welcome Message -->
+        <div id="welcome" class="welcome">
+
+            <div class="welcome-icon">
+                🌍
+            </div>
+
+            <h2>
+                Search for a city
+            </h2>
+
+            <p>
+                Enter a city name above to see live weather information.
+            </p>
+
+        </div>
+
+
+        <!-- Footer -->
+        <footer>
+            Built with HTML, CSS, JavaScript & REST APIs
+        </footer>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
